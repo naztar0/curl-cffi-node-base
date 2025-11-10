@@ -1,0 +1,24 @@
+{
+  "name": "curl-cffi-node-base",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "dev": "tsx watch src/main.ts",
+    "generate-proto": "grpc_tools_node_protoc --js_out=import_style=commonjs,binary:./generated --grpc_out=grpc_js:./generated -I ./protos ./protos/service.proto"
+  },
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.0",
+    "@grpc/proto-loader": "^0.8.0",
+    "dotenv": "^17.2.3",
+    "grpc-tools": "^1.13.0",
+    "loglevel": "^1.9.2",
+    "tslib": "^2.8.1",
+    "tsx": "^4.20.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.7.0"
+  }
+}

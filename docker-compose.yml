@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  requester:
+    build:
+      context: ./requester
+      dockerfile: Dockerfile
+      additional_contexts:
+        protos: ./protos
+    environment:
+      - LOG_LEVEL=WARN
+    networks:
+      - grpc-network
+
+  worker:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile
+      additional_contexts:
+        protos: ./protos
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - requester
+    networks:
+      - grpc-network
+
+networks:
+  grpc-network:
+    driver: bridge
