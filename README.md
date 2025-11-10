@@ -78,7 +78,7 @@ You should see logs from the worker like:
 
 ```
 info: Sending example request...
-info: Found pikachu
+info: Found ditto
 info: Done
 ```
 
